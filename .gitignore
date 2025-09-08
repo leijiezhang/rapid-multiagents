@@ -1,0 +1,57 @@
+# Git ignore for rapid-agents
+
+# Sensitive configuration
+.env
+.env.*
+*.env
+
+# Databases and indexed data
+*.db
+*.sqlite
+*.sqlite3
+**/confluence_index.db
+
+# Confluence content and generated indexes
+/data/confluence/**
+!/data/confluence/.gitkeep
+/data/chroma_db/**
+/chroma_db/**
+
+# Data caches
+/data/processed/**
+/data/raw/**
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pkl
+*.pickle
+*.egg-info/
+.eggs/
+*.log
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# Node/JS
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# System/Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+*.iml
+
+# Misc caches
+*.cache

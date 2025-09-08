@@ -1,0 +1,44 @@
+ can you please help me to check the person detector update history in confluence pagegraph TD
+    A[User Query] --> B[Intent Analysis Agent]
+    B --> C[Orchestrator Agent]
+    C --> D{Route Decision}
+    
+    D -->|Technical queries<br/>detector, AI, ML, bugs| E[Technical Support Agent]
+    D -->|Account queries<br/>billing, subscription| F[Account Management Agent]
+    D -->|Access queries<br/>login, permissions| G[Access Systems Agent]
+    D -->|General queries<br/>complaints, info| H[Customer Service Agent]
+    
+    E --> I[Response Synthesis Agent]
+    F --> I
+    G --> I
+    H --> I
+    
+    I --> J[Final Aggregation Agent]
+    J --> K[User Response]
+    
+    subgraph "Tools & Data Sources"
+        L[(Confluence Database<br/>confluence_index.db)]
+        M[Online Search API]
+        N[Domain Expertise]
+    end
+    
+    subgraph "Agent Tools Configuration"
+        O["🔧 Technical Support:<br/>✅ local_confluence_index<br/>❌ search_online (excluded)"]
+        P["🔧 Other Agents:<br/>✅ search_online<br/>✅ domain_expertise"]
+        Q["🔧 Orchestrator:<br/>❌ No tools (routing only)"]
+    end
+    
+    E -.->|Uses ONLY| L
+    F -.->|Uses| M
+    G -.->|Uses| M
+    H -.->|Uses| M
+    
+    B -.->|Has access to| M
+    C -.->|No tools| Q
+    
+    style A fill:#e1f5fe
+    style K fill:#e8f5e8
+    style E fill:#fff3e0
+    style L fill:#f3e5f5
+    style O fill:#fff3e0
+    style Q fill:#ffebee

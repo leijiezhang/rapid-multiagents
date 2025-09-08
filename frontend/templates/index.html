@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rapid Agents - AI Customer Support</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header brand">
+            <div class="header-content">
+                <h1><i class="fas fa-robot"></i> Rapid Agents</h1>
+                <p>AI-Powered Customer Support System</p>
+            </div>
+            <div class="status-indicator" id="status">
+                <i class="fas fa-circle"></i> <span>Connecting...</span>
+            </div>
+        </header>
+
+        <!-- Chat Interface -->
+        <div class="chat-container">
+            <div class="chat-header">
+                <h2><i class="fas fa-comments"></i> Customer Support Chat</h2>
+                <div class="agent-info" id="agent-info">
+                    <span class="agent-name">AI Assistant</span>
+                    <span class="agent-status">Ready to help</span>
+                </div>
+            </div>
+
+            <div class="chat-messages" id="chat-messages">
+                <!-- Welcome message -->
+                <div class="message bot-message">
+                    <div class="message-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="message-content">
+                        <div class="message-text">
+                            Hello! I'm your AI assistant with access to your Confluence documentation. I can help you with:
+                            <ul>
+                                <li><strong>🔬 Technical Support</strong> - AI/ML systems, detection algorithms, technical documentation</li>
+                                <li><strong>🛡️ Safety & Well-being</strong> - Safety protocols, compliance documents, well-being guidelines</li>
+                                <li><strong>🎓 Safety College</strong> - Training courses, certifications, educational programs</li>
+                                <li><strong>💰 Account Management</strong> - Billing, subscriptions, account changes</li>
+                                <li><strong>🔐 Access Systems</strong> - Login issues, permissions, security</li>
+                                <li><strong>🏢 General Support</strong> - Questions, guidance, information</li>
+                            </ul>
+                            <div style="margin-top: 10px; padding: 8px; background: #f8fafc; border-radius: 6px; font-size: 0.9em;">
+                                <strong>Current Status:</strong> Running in simplified mode with direct Confluence access
+                            </div>
+                            <p style="margin-top: 10px;">How can I assist you today?</p>
+                        </div>
+                        <div class="message-meta">
+                            <span class="agent-tag">AI Assistant</span>
+                            <span class="timestamp">Just now</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-input-container">
+                <div class="chat-input">
+                    <input type="text" id="message-input" placeholder="Type your message here..." autocomplete="off">
+                    <button id="send-button" class="send-button">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+                <div class="typing-indicator" id="typing-indicator" style="display: none;">
+                    <i class="fas fa-robot"></i> AI is thinking...
+                </div>
+            </div>
+        </div>
+
+        <!-- System Info Panel -->
+        <div class="system-info" id="system-info">
+            <h3><i class="fas fa-info-circle"></i> System Information</h3>
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="info-label">Current Agent:</span>
+                    <span class="info-value" id="current-agent">None</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Confidence:</span>
+                    <span class="info-value" id="confidence">0%</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Intent:</span>
+                    <span class="info-value" id="intent">None</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Status:</span>
+                    <span class="info-value" id="system-status">Ready</span>
+                </div>
+            </div>
+            
+            <!-- Real Architecture Overview -->
+            <div class="architecture-section" style="margin-top: 20px;">
+                <h4><i class="fas fa-sitemap"></i> Current Architecture</h4>
+                <div class="architecture-flow">
+                    <div class="arch-step">
+                        <i class="fas fa-sitemap"></i>
+                        <span>Orchestrator</span>
+                        <small>(active)</small>
+                    </div>
+                    <div class="arch-arrow">→</div>
+                    <div class="arch-step">
+                        <i class="fas fa-user-cog"></i>
+                        <span>Specialist Agent</span>
+                    </div>
+                    <div class="arch-arrow">→</div>
+                    <div class="arch-step">
+                        <i class="fas fa-database"></i>
+                        <span>Direct Search</span>
+                        <small>(no polishing)</small>
+                    </div>
+                </div>
+                
+                <div class="agent-tools" style="margin-top: 15px;">
+                    <h5><i class="fas fa-tools"></i> Current Reality</h5>
+                    <div class="tool-item">
+                        <span class="tool-agent">🔬 Technical Support:</span>
+                        <span class="tool-list">Direct SQLite query</span>
+                    </div>
+                    <div class="tool-item">
+                        <span class="tool-agent">🏢 Others:</span>
+                        <span class="tool-list">Basic responses</span>
+                    </div>
+                    <div class="tool-item">
+                        <span class="tool-agent">✅ Used:</span>
+                        <span class="tool-list">Re-ranking, Synthesis, RAG</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/chat.js"></script>
+</body>
+</html>

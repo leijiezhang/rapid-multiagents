@@ -1,0 +1,50 @@
+graph LR
+    subgraph "Step 1: Intent Analysis"
+        A[User Query] --> B[Intent Analysis Agent]
+        B --> B1[Query Rewriting]
+        B1 --> B2[Intent Classification]
+        B2 --> B3[Confidence Scoring]
+        B3 --> B4[Clarification Check]
+    end
+    
+    subgraph "Step 2: Orchestration"
+        B4 --> C[Orchestrator Agent]
+        C --> C1[Intent Mapping]
+        C1 --> C2[Agent Selection]
+        C2 --> C3[Priority Assessment]
+    end
+    
+    subgraph "Step 3: Specialist Execution"
+        C3 --> D{Selected Agent}
+        D -->|technical_support| E[Technical Support Agent]
+        D -->|account_management| F[Account Management Agent]
+        D -->|access_systems| G[Access Systems Agent]
+        D -->|customer_service| H[Customer Service Agent]
+    end
+    
+    subgraph "Step 4: Response Processing"
+        E --> I[Raw Information]
+        F --> I
+        G --> I
+        H --> I
+        I --> J[Response Synthesis Agent]
+        J --> K[Final Aggregation Agent]
+    end
+    
+    subgraph "Tools Layer"
+        L[(Confluence Index<br/>22MB SQLite DB)]
+        M[Online Search]
+        N[Domain Expertise]
+    end
+    
+    E -.->|ONLY uses| L
+    F -.->|Uses| M
+    G -.->|Uses| M
+    H -.->|Uses| M
+    
+    K --> O[Final User Response]
+    
+    style A fill:#e1f5fe
+    style O fill:#e8f5e8
+    style E fill:#fff3e0
+    style L fill:#f3e5f5

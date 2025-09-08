@@ -1,0 +1,8 @@
+{
+  "atlassian": {
+    "baseUrl": "${CONFLUENCE_URL}",
+    "email": "${CONFLUENCE_USERNAME}",
+    "apiToken": "${CONFLUENCE_API_TOKEN}",
+    "products": ["confluence", "jira"]
+  }
+}

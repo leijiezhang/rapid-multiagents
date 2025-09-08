@@ -1,0 +1,88 @@
+{
+  "created_at": "2025-09-05T11:53:12.938837",
+  "total_datasets": 5,
+  "categories": {
+    "customer_service": {
+      "count": 1,
+      "total_size_mb": 0,
+      "datasets": [
+        "banking77"
+      ]
+    },
+    "faq": {
+      "count": 1,
+      "total_size_mb": 0,
+      "datasets": [
+        "squad_qa"
+      ]
+    },
+    "technical_support": {
+      "count": 1,
+      "total_size_mb": 0,
+      "datasets": [
+        "customer_support_tickets"
+      ]
+    },
+    "account_management": {
+      "count": 1,
+      "total_size_mb": 0,
+      "datasets": [
+        "banking_complaints"
+      ]
+    },
+    "customer_feedback": {
+      "count": 1,
+      "total_size_mb": 0,
+      "datasets": [
+        "amazon_reviews"
+      ]
+    }
+  },
+  "datasets": {
+    "banking77": {
+      "name": "Banking77 Intent Classification Dataset",
+      "description": "13,083 banking customer service queries with 77 intents",
+      "priority": "high",
+      "expected_size_mb": 2,
+      "downloaded": false,
+      "files": [],
+      "actual_size_mb": 0
+    },
+    "squad_qa": {
+      "name": "SQuAD Question Answering",
+      "description": "Reading comprehension dataset with Q&A pairs",
+      "priority": "medium",
+      "expected_size_mb": 30,
+      "downloaded": false,
+      "files": [],
+      "actual_size_mb": 0
+    },
+    "customer_support_tickets": {
+      "name": "Customer Support Ticket Classification",
+      "description": "Categorized support tickets with resolutions",
+      "priority": "high",
+      "expected_size_mb": 15,
+      "downloaded": false,
+      "files": [],
+      "actual_size_mb": 0
+    },
+    "banking_complaints": {
+      "name": "Consumer Financial Protection Bureau Complaints",
+      "description": "Real consumer complaints about financial products",
+      "priority": "medium",
+      "expected_size_mb": 200,
+      "downloaded": false,
+      "files": [],
+      "actual_size_mb": 0
+    },
+    "amazon_reviews": {
+      "name": "Amazon Product Reviews",
+      "description": "Customer reviews and ratings for sentiment analysis",
+      "priority": "low",
+      "expected_size_mb": 100,
+      "downloaded": false,
+      "files": [],
+      "actual_size_mb": 0
+    }
+  }
+}

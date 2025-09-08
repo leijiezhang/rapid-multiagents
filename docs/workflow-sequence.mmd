@@ -1,0 +1,32 @@
+sequenceDiagram
+    participant User
+    participant IntentAgent as Intent Analysis Agent
+    participant Orchestrator as Orchestrator Agent
+    participant TechAgent as Technical Support Agent
+    participant ConfluenceDB as Confluence Database
+    participant SynthAgent as Response Synthesis Agent
+    participant FinalAgent as Final Aggregation Agent
+
+    User->>IntentAgent: "check person detector update history in confluence"
+    
+    IntentAgent->>IntentAgent: Analyze query intent
+    IntentAgent->>IntentAgent: Rewrite query for clarity
+    IntentAgent->>IntentAgent: Classify as "technical_support"
+    IntentAgent-->>Orchestrator: Intent: technical_support, Confidence: 0.9
+    
+    Orchestrator->>Orchestrator: Map "technical_support" → Technical Support Agent
+    Orchestrator-->>TechAgent: Route query to Technical Support
+    
+    TechAgent->>TechAgent: Validate local_confluence_index tool available
+    TechAgent->>ConfluenceDB: Search "person detector update history" (limit=15)
+    ConfluenceDB-->>TechAgent: Results: "Person detector update on 4th Nov. 2024", etc.
+    TechAgent->>TechAgent: Format technical response
+    TechAgent-->>SynthAgent: Raw technical information
+    
+    SynthAgent->>SynthAgent: Synthesize into user-friendly response
+    SynthAgent-->>FinalAgent: Polished response
+    
+    FinalAgent->>FinalAgent: Final quality check and formatting
+    FinalAgent-->>User: "Here are the person detector updates from Confluence..."
+    
+    Note over IntentAgent,FinalAgent: 🔧 KEY FIX: Orchestrator has NO tools<br/>Technical Support uses ONLY Confluence<br/>No online search interference
